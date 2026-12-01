@@ -205,4 +205,47 @@ object DiagnosticManager {
             Toast.makeText(context, "Failed to export diagnostic report: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
+
+    /**
+     * Deletes all user data from SharedPreferences to comply with privacy requirements.
+     * This clears:
+     * - Diagnostics preferences (consent, log events)
+     * - Bluetooth device pairing data (device name, address, battery levels)
+     * - In-ear detection settings
+     * - Audio preferences (mic selection, voice settings, balance)
+     * - Update manager settings
+     * - Dynamic island position
+     */
+    fun deleteAllUserData(context: Context) {
+        try {
+            // Clear diagnostic preferences
+            val diagPrefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            diagPrefs.edit().clear().apply()
+            logEvents.clear()
+            _consentGranted.value = false
+
+            // Clear Bluetooth device data
+            val bluetoothPrefs = context.getSharedPreferences("anypods_prefs", Context.MODE_PRIVATE)
+            bluetoothPrefs.edit().clear().apply()
+
+            // Clear in-ear detection settings
+            val inEarPrefs = context.getSharedPreferences("anypods_in_ear_prefs", Context.MODE_PRIVATE)
+            inEarPrefs.edit().clear().apply()
+
+            // Clear update settings
+            val updaterPrefs = context.getSharedPreferences("anypods_updater_prefs", Context.MODE_PRIVATE)
+            updaterPrefs.edit().clear().apply()
+
+            // Clear dynamic island position
+            val islandPrefs = context.getSharedPreferences("anypods_island", Context.MODE_PRIVATE)
+            islandPrefs.edit().clear().apply()
+
+            // Clear PodModelManager preferences (stored in anypods_prefs)
+            // Already cleared above with bluetoothPrefs
+
+            Log.i(TAG, "All user data deleted successfully")
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to delete user data: ${e.message}", e)
+        }
+    }
 }

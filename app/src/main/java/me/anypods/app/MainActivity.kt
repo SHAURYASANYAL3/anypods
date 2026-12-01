@@ -57,6 +57,7 @@ import me.anypods.app.model.PodModelInfo
 import me.anypods.app.ui.DynamicIslandOverlay
 import me.anypods.app.ui.OverlayPopup
 import me.anypods.app.ui.PrecisionFindMyCard
+import me.anypods.app.ui.PrivacySettingsCard
 import me.anypods.app.ui.M3LoadingIndicator
 import me.anypods.app.ui.M3LinearProgressIndicator
 import me.anypods.app.ui.M3CircularProgressIndicator
@@ -1635,6 +1636,14 @@ fun AnyPodsScreen(
                     }
                 }
             }
+
+            // Privacy & Data Deletion Card
+            PrivacySettingsCard(
+                onDeleteAllData = {
+                    DiagnosticManager.deleteAllUserData(context)
+                    Toast.makeText(context, "All user data has been deleted successfully", Toast.LENGTH_LONG).show()
+                }
+            )
 
             Spacer(modifier = Modifier.height(20.dp))
         }
