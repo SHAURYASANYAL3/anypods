@@ -43,7 +43,7 @@ object DynamicIslandOverlay {
 
     private const val PREFS = "anypods_island"
     private const val KEY_Y = "island_y"
-    private const val KEY_EXPANDED_AT_EXIT = "island_expanded"
+    private const val KEY_ENABLED = "island_enabled"
 
     private var windowManager: WindowManager? = null
     private var rootView: LinearLayout? = null
@@ -54,7 +54,7 @@ object DynamicIslandOverlay {
     private var isAnimating = false
 
     private val handler = Handler(Looper.getMainLooper())
-    private lateinit var prefs: SharedPreferences
+    private var prefs: SharedPreferences? = null
 
     // Collapsed views
     private var dotView: View? = null
@@ -261,7 +261,7 @@ object DynamicIslandOverlay {
                 PixelFormat.TRANSLUCENT
             ).apply {
                 gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-                y = prefs.getInt(KEY_Y, dp(context, 12f))
+                y = prefs?.getInt(KEY_Y, dp(context, 12f)) ?: dp(context, 12f)
             }
             windowParams = params
 
@@ -292,7 +292,7 @@ object DynamicIslandOverlay {
                     }
                     MotionEvent.ACTION_UP -> {
                         if (isDragging) {
-                            prefs.edit().putInt(KEY_Y, params.y).apply()
+                            prefs?.edit()?.putInt(KEY_Y, params.y)?.apply()
                         } else {
                             toggleExpanded(context, wm, root, params)
                         }
@@ -305,6 +305,7 @@ object DynamicIslandOverlay {
             try {
                 wm.addView(root, params)
                 isShowing = true
+                prefs?.edit()?.putBoolean(KEY_ENABLED, true)?.apply()
                 // Pop-in animation: scale from 0 with overshoot
                 root.scaleX = 0.2f
                 root.scaleY = 0.2f
@@ -321,6 +322,10 @@ object DynamicIslandOverlay {
         }
     }
 
+    /** Whether the user last left the island enabled (persists across restarts). */
+    fun isWantedOn(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ENABLED, false)
+
     private fun toggleExpanded(
         context: Context,
         wm: WindowManager,
@@ -330,7 +335,6 @@ object DynamicIslandOverlay {
         if (isAnimating) return
         isAnimating = true
         isExpanded = !isExpanded
-        prefs.edit().putBoolean(KEY_EXPANDED_AT_EXIT, isExpanded).apply()
 
         val targetW = dp(context, if (isExpanded) expandedWidthDp else collapsedWidthDp)
         val targetH = dp(context, if (isExpanded) expandedHeightDp else collapsedHeightDp)
@@ -467,6 +471,7 @@ object DynamicIslandOverlay {
                     isAnimating = false
                     widthAnim?.cancel()
                     heightAnim?.cancel()
+                    prefs?.edit()?.putBoolean(KEY_ENABLED, false)?.apply()
                 }
                 .start()
         }

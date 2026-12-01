@@ -148,7 +148,7 @@ class MainActivity : ComponentActivity() {
 
             val volumeLimiter by HearingHealthManager.isLimiterEnabled.collectAsState()
             val estimatedDb by HearingHealthManager.estimatedDecibels.collectAsState()
-            var isDynamicIslandActive by remember { mutableStateOf(DynamicIslandOverlay.isEnabled()) }
+            var isDynamicIslandActive by remember { mutableStateOf(DynamicIslandOverlay.isWantedOn(this)) }
 
             AnyPodsScreen(
                 state = earbudState,
@@ -378,6 +378,12 @@ fun AnyPodsScreen(
     LaunchedEffect(Unit) {
         if (DiagnosticManager.shouldShowConsentPrompt(context)) {
             showConsentDialog = true
+        }
+        // Auto-restore the Dynamic Island if the user left it enabled
+        if (DynamicIslandOverlay.isWantedOn(context) &&
+            (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context))
+        ) {
+            DynamicIslandOverlay.show(context)
         }
     }
 
