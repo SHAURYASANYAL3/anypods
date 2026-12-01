@@ -583,7 +583,15 @@ fun AnyPodsScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     // Brand Category Selector Filter Chips
-                    val brands = listOf("All", "Apple", "Samsung", "Google", "Sony", "Nothing", "Beats", "OnePlus", "Universal")
+                    val brands = listOf(
+                        "All", "Apple", "Samsung", "Google", "Sony", "Nothing", "CMF by Nothing", "Beats",
+                        "OnePlus", "Boat", "Noise", "Boult", "JBL", "Bose", "Realme", "Xiaomi", "Anker",
+                        "Sennheiser", "Skullcandy", "Marshall", "OPPO", "Vivo", "Huawei", "Honor", "Jabra",
+                        "Edifier", "EarFun", "TOZO", "SoundPEATS", "QCY", "Baseus", "Haylou", "Wings",
+                        "pTron", "Mivi", "Fire-Boltt", "Zebronics", "Portronics", "Blaupunkt", "Leaf",
+                        "WeCool", "Oraimo", "Tecno", "Infinix", "itel", "Motorola", "LG", "Philips",
+                        "Ugreen", "Tranya", "Mpow", "TaoTronics", "Universal"
+                    )
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()

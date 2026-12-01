@@ -92,6 +92,74 @@ object PodModelManager {
         // Huawei
         PodModelInfo("huawei_freebuds", "Huawei FreeBuds", "Huawei", R.drawable.tws_white_buds),
 
+        // Honor
+        PodModelInfo("honor_earbuds", "Honor Earbuds", "Honor", R.drawable.tws_white_buds),
+
+        // Samsung Galaxy Buds (wider family)
+        PodModelInfo("galaxy_buds_2", "Galaxy Buds 2", "Samsung", R.drawable.galaxy_buds_pro_buds),
+        PodModelInfo("galaxy_buds_live", "Galaxy Buds Live", "Samsung", R.drawable.galaxy_buds_pro_buds),
+        PodModelInfo("galaxy_buds_fe", "Galaxy Buds FE", "Samsung", R.drawable.galaxy_buds_pro_buds),
+
+        // Sony (wider family)
+        PodModelInfo("sony_linkbuds", "Sony LinkBuds", "Sony", R.drawable.tws_white_buds),
+        PodModelInfo("sony_wh_ch", "Sony WH Headphones", "Sony", R.drawable.tws_black_buds),
+
+        // Jabra
+        PodModelInfo("jabra_elite", "Jabra Elite", "Jabra", R.drawable.tws_black_buds),
+
+        // Edifier
+        PodModelInfo("edifier_buds", "Edifier Earbuds", "Edifier", R.drawable.tws_black_buds),
+
+        // EarFun
+        PodModelInfo("earfun_buds", "EarFun Buds", "EarFun", R.drawable.tws_black_buds),
+
+        // Tozo
+        PodModelInfo("tozo_buds", "TOZO Earbuds", "TOZO", R.drawable.tws_black_buds),
+
+        // Soundpeats
+        PodModelInfo("soundpeats", "SoundPEATS", "SoundPEATS", R.drawable.tws_black_buds),
+
+        // QCY
+        PodModelInfo("qcy_buds", "QCY Earbuds", "QCY", R.drawable.tws_white_buds),
+
+        // Baseus
+        PodModelInfo("baseus_buds", "Baseus Earbuds", "Baseus", R.drawable.tws_white_buds),
+
+        // Haylou
+        PodModelInfo("haylou_buds", "Haylou Earbuds", "Haylou", R.drawable.tws_white_buds),
+
+        // Wings / pTron / Mivi (Indian brands)
+        PodModelInfo("wings_buds", "Wings Earbuds", "Wings", R.drawable.tws_black_buds),
+        PodModelInfo("ptron_buds", "pTron Bassbuds", "pTron", R.drawable.tws_black_buds),
+        PodModelInfo("mivi_buds", "Mivi Duopods", "Mivi", R.drawable.tws_black_buds),
+
+        // Fire-Boltt / Zebronics / Portronics / Blaupunkt / Artis / Leaf / WeCool / Oraimo
+        PodModelInfo("fireboltt_buds", "Fire-Boltt Buds", "Fire-Boltt", R.drawable.tws_black_buds),
+        PodModelInfo("zebronics_buds", "Zeb Sound Bomb", "Zebronics", R.drawable.tws_black_buds),
+        PodModelInfo("portronics_buds", "Portronics Harmonics", "Portronics", R.drawable.tws_black_buds),
+        PodModelInfo("blaupunkt_buds", "Blaupunkt BTW", "Blaupunkt", R.drawable.tws_black_buds),
+        PodModelInfo("leaf_buds", "Leaf Buds", "Leaf", R.drawable.tws_black_buds),
+        PodModelInfo("wecool_buds", "WeCool Earbuds", "WeCool", R.drawable.tws_black_buds),
+        PodModelInfo("oraimo_buds", "Oraimo FreePods", "Oraimo", R.drawable.tws_black_buds),
+
+        // Tecno / Infinix / itel
+        PodModelInfo("tecno_buds", "Tecno Buds", "Tecno", R.drawable.tws_white_buds),
+        PodModelInfo("infinix_buds", "Infinix XE Buds", "Infinix", R.drawable.tws_white_buds),
+        PodModelInfo("itel_buds", "itel Earbuds", "itel", R.drawable.tws_white_buds),
+
+        // Motorola / LG / Philips / Ugreen / Tranya / Mpow / TaoTronics
+        PodModelInfo("motorola_buds", "Motorola Buds", "Motorola", R.drawable.tws_black_buds),
+        PodModelInfo("lg_tone_free", "LG TONE Free", "LG", R.drawable.tws_white_buds),
+        PodModelInfo("philips_buds", "Philips TWS", "Philips", R.drawable.tws_black_buds),
+        PodModelInfo("ugreen_buds", "Ugreen HiTune", "Ugreen", R.drawable.tws_black_buds),
+        PodModelInfo("tranya_buds", "Tranya Earbuds", "Tranya", R.drawable.tws_black_buds),
+        PodModelInfo("mpow_buds", "Mpow Earbuds", "Mpow", R.drawable.tws_black_buds),
+        PodModelInfo("taotronics_buds", "TaoTronics SoundLiberty", "TaoTronics", R.drawable.tws_black_buds),
+
+        // Beats (wider family)
+        PodModelInfo("beats_fit_pro", "Beats Fit Pro", "Beats", R.drawable.beats_buds),
+        PodModelInfo("beats_solo", "Beats Solo", "Beats", R.drawable.beats_buds),
+
         // Universal / Generic TWS Lineup
         PodModelInfo("universal_tws", "Universal Wireless Earbuds", "Universal", R.drawable.tws_black_buds),
         PodModelInfo("tws_black", "Stealth Black TWS", "Universal", R.drawable.tws_black_buds),
@@ -218,6 +286,137 @@ object PodModelManager {
             // 20. Huawei
             lower.contains("huawei") || lower.contains("freebuds") || lower.contains("freelace") ->
                 getModelById("huawei_freebuds")
+
+            // 21. Honor
+            lower.contains("honor") || lower.contains("earbuds x") || lower.contains("choice earbuds") ->
+                getModelById("honor_earbuds")
+
+            // 22. Samsung wider family (Buds 2 / Live / FE without Pro)
+            lower.contains("buds live") -> getModelById("galaxy_buds_live")
+            lower.contains("buds fe") -> getModelById("galaxy_buds_fe")
+            lower.contains("buds2") && !lower.contains("pro") -> getModelById("galaxy_buds_2")
+
+            // 23. Sony wider family
+            lower.contains("linkbuds") -> getModelById("sony_linkbuds")
+            lower.contains("wh-") || lower.contains("ch-") || lower.contains("ultra bass") ->
+                getModelById("sony_wh_ch")
+
+            // 24. Jabra
+            lower.contains("jabra") || lower.contains("elite 4") || lower.contains("elite 5") ||
+                lower.contains("elite 7") || lower.contains("elite 8") || lower.contains("elite 10") ->
+                getModelById("jabra_elite")
+
+            // 25. Edifier
+            lower.contains("edifier") || lower.contains("w240tn") || lower.contains("w280tn") ||
+                lower.contains("tws200") || lower.contains("neobuds") || lower.contains("stax spirit") ->
+                getModelById("edifier_buds")
+
+            // 26. EarFun
+            lower.contains("earfun") || lower.contains("free pro") || lower.contains("air pro") ->
+                getModelById("earfun_buds")
+
+            // 27. TOZO
+            lower.contains("tozo") || lower.contains("t6 ") || lower.contains("t10 ") ||
+                lower.contains("nc9") || lower.contains("nc2") ->
+                getModelById("tozo_buds")
+
+            // 28. SoundPEATS
+            lower.contains("soundpeats") || lower.contains("sound peats") || lower.contains("air3") ||
+                lower.contains("t3 ") || lower.contains("capsule3") || lower.contains("engine4") ->
+                getModelById("soundpeats")
+
+            // 29. QCY
+            lower.contains("qcy") || lower.contains("ht05") || lower.contains("t13") || lower.contains("ailybuds") ->
+                getModelById("qcy_buds")
+
+            // 30. Baseus
+            lower.contains("baseus") || lower.contains("bowie") || lower.contains("simu s1") ->
+                getModelById("baseus_buds")
+
+            // 31. Haylou
+            lower.contains("haylou") || lower.contains("gt1") || lower.contains("gt7") || lower.contains("moriPods".lowercase()) ->
+                getModelById("haylou_buds")
+
+            // 32. Wings
+            lower.contains("wings") || lower.contains("powerpods") || lower.contains("ghost 900") ->
+                getModelById("wings_buds")
+
+            // 33. pTron
+            lower.contains("ptron") || lower.contains("bassbuds") || lower.contains("basspods") ->
+                getModelById("ptron_buds")
+
+            // 34. Mivi
+            lower.contains("mivi") || lower.contains("duopods") || lower.contains("conbuds") ->
+                getModelById("mivi_buds")
+
+            // 35. Fire-Boltt
+            lower.contains("fire-boltt") || lower.contains("fire boltt") || lower.contains("buddies") ->
+                getModelById("fireboltt_buds")
+
+            // 36. Zebronics
+            lower.contains("zebronics") || lower.contains("sound bomb") || lower.contains("zed buds") ||
+                lower.contains("zeb-") ->
+                getModelById("zebronics_buds")
+
+            // 37. Portronics
+            lower.contains("portronics") || lower.contains("harmonics") ->
+                getModelById("portronics_buds")
+
+            // 38. Blaupunkt
+            lower.contains("blaupunkt") || lower.contains("btw") && lower.contains("pro+") ->
+                getModelById("blaupunkt_buds")
+
+            // 39. Leaf
+            lower.contains("leaf ") || lower.contains("leafstudios") ->
+                getModelById("leaf_buds")
+
+            // 40. WeCool
+            lower.contains("wecool") || lower.contains("moonwalk") ->
+                getModelById("wecool_buds")
+
+            // 41. Oraimo
+            lower.contains("oraimo") || lower.contains("freepods") || lower.contains("boobm") ->
+                getModelById("oraimo_buds")
+
+            // 42. Tecno / Infinix / itel
+            lower.contains("tecno") || lower.contains("pods neo") ->
+                getModelById("tecno_buds")
+            lower.contains("infinix") || lower.contains("xe ") || lower.contains("xbuds") ->
+                getModelById("infinix_buds")
+            lower.contains("itel") ->
+                getModelById("itel_buds")
+
+            // 43. Motorola
+            lower.contains("motorola") || lower.contains("moto buds") || lower.contains("vervebuds") ->
+                getModelById("motorola_buds")
+
+            // 44. LG
+            lower.contains("lg ") || lower.contains("tone free") || lower.contains("hbs-") ->
+                getModelById("lg_tone_free")
+
+            // 45. Philips
+            lower.contains("philips") || lower.contains("tat") && lower.length <= 10 ->
+                getModelById("philips_buds")
+
+            // 46. Ugreen
+            lower.contains("ugreen") || lower.contains("hitune") ->
+                getModelById("ugreen_buds")
+
+            // 47. Tranya
+            lower.contains("tranya") || lower.contains("rimor") || lower.contains("go2") ->
+                getModelById("tranya_buds")
+
+            // 48. Mpow
+            lower.contains("mpow") || lower.contains("flame solo") ->
+                getModelById("mpow_buds")
+
+            // 49. TaoTronics
+            lower.contains("taotronics") || lower.contains("soundliberty") ->
+                getModelById("taotronics_buds")
+
+            // 50. Beats wider family
+            lower.contains("fit pro") -> getModelById("beats_fit_pro")
+            lower.contains("solo") && lower.contains("beats") -> getModelById("beats_solo")
 
             // 21. Apple AirPods Lineup
             lower.contains("max") && (lower.contains("airpod") || lower.contains("pod") || lower.contains("apple")) ->

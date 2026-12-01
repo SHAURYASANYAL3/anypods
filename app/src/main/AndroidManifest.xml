@@ -50,6 +50,17 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice|microphone" />
 
+        <!-- Notification listener feeding now-playing metadata to the Dynamic Island -->
+        <service
+            android:name=".service.MediaListenerService"
+            android:label="AnyPods Dynamic Island Media"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <!-- Quick Settings Tile for Noise Control -->
         <service
             android:name=".service.NoiseTileService"
