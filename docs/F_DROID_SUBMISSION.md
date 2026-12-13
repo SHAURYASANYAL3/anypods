@@ -17,7 +17,7 @@ Our CI workflow publishes a store-compliant **`AnyPods-fdroid-v*.apk`** asset on
 - `fastlane/metadata/android/en-US/` screenshots, 512×512 icon, and changelogs
 
 ### Submission Steps:
-1. Sign in to Codeberg and open a new issue at **[Codeberg IzzyOnDroid App Inclusion Tracker](https://codeberg.org/IzzyOnDroid/repo/issues/new)**.
+1. Sign in to Codeberg (free account) and open a new issue at **[Codeberg IzzyOnDroid Issue Tracker (`repodata`)](https://codeberg.org/IzzyOnDroid/repodata/issues)** → click **New issue** (`/IzzyOnDroid/repodata/issues/new/choose`).
 2. Title:
    ```text
    Inclusion Request: AnyPods Pro (me.anypods.app)
