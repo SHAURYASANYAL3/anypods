@@ -57,7 +57,7 @@ To list **AnyPods Pro** in the official F-Droid repository (compiled from source
    - Uses the `fdroid` Gradle flavor (`assembleFdroidRelease`)
    - Removes repo `.jks`/`.keystore` files before building (`rm:`) so F-Droid signs cleanly
    - Includes `dependenciesInfo { includeInApk = false }`
-3. Commit and open a Merge Request at **[gitlab.com/fdroid/fdroiddata/-/merge_requests/new](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/new)** (or file an RFP at **[gitlab.com/fdroid/rfp](https://gitlab.com/fdroid/rfp)**).
+3. Commit and open a Merge Request from your fork back to **[gitlab.com/fdroid/fdroiddata](https://gitlab.com/fdroid/fdroiddata)** (Merge Requests tab, requires signing into GitLab).
 
 ---
 
