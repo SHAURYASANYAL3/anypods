@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import me.anypods.app.BuildConfig
 import me.anypods.app.model.EarbudState
 import me.anypods.app.model.PodImageManager
 import me.anypods.app.updater.UpdateInfo
@@ -99,7 +100,13 @@ fun SoftwareUpdateDialog(
                 enabled = downloadProgress < 0 || downloadProgress == 100,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
-                Text(if (downloadProgress in 0..99) "Downloading..." else "Update Now")
+                Text(
+                    when {
+                        !BuildConfig.ALLOW_SELF_UPDATE -> "Open Releases"
+                        downloadProgress in 0..99 -> "Downloading..."
+                        else -> "Update Now"
+                    }
+                )
             }
         },
         dismissButton = {

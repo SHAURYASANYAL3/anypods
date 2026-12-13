@@ -1,0 +1,4 @@
+- Expanded brand catalog to 40+ wireless earbud brands & models
+- Rebuilt Dynamic Island overlay with spring animations & persisted toggle state
+- Added MediaListenerService & MediaIslandBus for live media playback pills
+- Improved privacy controls and diagnostic data deletion support

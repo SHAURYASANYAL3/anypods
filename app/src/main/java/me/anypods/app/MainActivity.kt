@@ -112,7 +112,9 @@ class MainActivity : ComponentActivity() {
         AudioEnhancer.initAudioEffects(this)
         AudioEnhancer.initBalance(this)
         UpdateManager.init(this)
-        UpdateManager.checkForUpdates(this, isManual = false)
+        if (BuildConfig.ALLOW_SELF_UPDATE) {
+            UpdateManager.checkForUpdates(this, isManual = false)
+        }
         handleAudioSessionIntent(intent)
         checkAndRequestPermissions()
 
@@ -1586,29 +1588,38 @@ fun AnyPodsScreen(
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(12.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                            Text(
-                                text = "Auto In-App Updates",
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 14.sp
-                            )
-                            Text(
-                                text = "Automatically downloads and updates seamlessly in-app",
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                    if (BuildConfig.ALLOW_SELF_UPDATE) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                                Text(
+                                    text = "Auto In-App Updates",
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 14.sp
+                                )
+                                Text(
+                                    text = "Automatically downloads and updates seamlessly in-app",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Switch(
+                                checked = autoUpdateEnabled,
+                                onCheckedChange = onToggleAutoUpdate
                             )
                         }
-                        Switch(
-                            checked = autoUpdateEnabled,
-                            onCheckedChange = onToggleAutoUpdate
+                    } else {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = "Updates are managed through your app store (F-Droid / IzzyOnDroid).",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
@@ -1643,7 +1654,13 @@ fun AnyPodsScreen(
                                     shape = RoundedCornerShape(50),
                                     enabled = downloadProgress < 0 || downloadProgress == 100
                                 ) {
-                                    Text(if (downloadProgress in 0..99) "$downloadProgress%" else "Install")
+                                    Text(
+                                        when {
+                                            !BuildConfig.ALLOW_SELF_UPDATE -> "Open"
+                                            downloadProgress in 0..99 -> "$downloadProgress%"
+                                            else -> "Install"
+                                        }
+                                    )
                                 }
                             }
                         }

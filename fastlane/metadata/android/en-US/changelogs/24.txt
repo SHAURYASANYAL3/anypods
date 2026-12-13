@@ -1,0 +1,4 @@
+- Added dedicated F-Droid / IzzyOnDroid flavor (`fdroid`) without self-updater or REQUEST_INSTALL_PACKAGES
+- Disabled AGP dependency metadata block (`dependenciesInfo`) for reproducible FOSS builds
+- Removed unused Play Store dependency declarations and cleartext HTTP flag
+- Updated F-Droid & Codeberg IzzyOnDroid submission metadata for v1.3.4

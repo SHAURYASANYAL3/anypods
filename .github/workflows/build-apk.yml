@@ -31,37 +31,39 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Unit Tests
-        run: ./gradlew testDebugUnitTest --stacktrace
+        run: ./gradlew testGithubDebugUnitTest testFdroidDebugUnitTest --stacktrace
 
-      - name: Build Release and Debug APKs
-        run: ./gradlew assembleRelease assembleDebug --stacktrace
+      - name: Build GitHub & F-Droid Release APKs
+        run: ./gradlew assembleGithubRelease assembleFdroidRelease assembleGithubDebug --stacktrace
 
       - name: Verify APK Generation
         run: |
-          ls -lh app/build/outputs/apk/release/
-          ls -lh app/build/outputs/apk/debug/
+          ls -lh app/build/outputs/apk/github/release/
+          ls -lh app/build/outputs/apk/fdroid/release/
+          ls -lh app/build/outputs/apk/github/debug/
 
       - name: Upload APKs to Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: anypods-apks
           path: |
-            app/build/outputs/apk/release/*.apk
-            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/*/*/*.apk
 
       - name: Prepare Named Release APKs
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/AnyPods-release.apk
-          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/AnyPods-${{ github.ref_name }}.apk
+          mkdir -p release-apks
+          cp app/build/outputs/apk/github/release/app-github-release.apk release-apks/AnyPods-release.apk
+          cp app/build/outputs/apk/github/release/app-github-release.apk release-apks/AnyPods-${{ github.ref_name }}.apk
+          cp app/build/outputs/apk/github/release/app-github-release.apk release-apks/app-release.apk
+          cp app/build/outputs/apk/fdroid/release/app-fdroid-release.apk release-apks/AnyPods-fdroid-${{ github.ref_name }}.apk
+          cp app/build/outputs/apk/fdroid/release/app-fdroid-release.apk release-apks/AnyPods-fdroid.apk
 
       - name: Attach APK to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            app/build/outputs/apk/release/AnyPods-release.apk
-            app/build/outputs/apk/release/AnyPods-${{ github.ref_name }}.apk
-            app/build/outputs/apk/release/app-release.apk
+            release-apks/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

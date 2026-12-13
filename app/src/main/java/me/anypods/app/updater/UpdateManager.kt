@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import me.anypods.app.BuildConfig
 import me.anypods.app.MainActivity
 import me.anypods.app.R
 import org.json.JSONObject
@@ -52,23 +53,25 @@ object UpdateManager {
     private val _downloadProgress = MutableStateFlow(-1) // -1 = idle, 0..100 = downloading
     val downloadProgress = _downloadProgress.asStateFlow()
 
-    private val _autoUpdateEnabled = MutableStateFlow(true)
+    private val _autoUpdateEnabled = MutableStateFlow(false)
     val autoUpdateEnabled = _autoUpdateEnabled.asStateFlow()
 
     private val scope = CoroutineScope(Dispatchers.IO)
 
     fun init(context: Context) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        _autoUpdateEnabled.value = prefs.getBoolean(KEY_AUTO_UPDATE, true)
+        _autoUpdateEnabled.value = BuildConfig.ALLOW_SELF_UPDATE && prefs.getBoolean(KEY_AUTO_UPDATE, false)
     }
 
     fun setAutoUpdateEnabled(context: Context, enabled: Boolean) {
-        _autoUpdateEnabled.value = enabled
+        val effective = BuildConfig.ALLOW_SELF_UPDATE && enabled
+        _autoUpdateEnabled.value = effective
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putBoolean(KEY_AUTO_UPDATE, enabled).apply()
+        prefs.edit().putBoolean(KEY_AUTO_UPDATE, effective).apply()
     }
 
     fun checkForUpdates(context: Context, isManual: Boolean = false, autoDownloadIfFound: Boolean = false) {
+        if (!BuildConfig.ALLOW_SELF_UPDATE && !isManual) return
         if (_isChecking.value) return
         _isChecking.value = true
 
@@ -117,11 +120,11 @@ object UpdateManager {
                         )
                         _updateAvailable.value = update
 
-                        val shouldAutoDownload = autoDownloadIfFound || _autoUpdateEnabled.value
+                        val shouldAutoDownload = BuildConfig.ALLOW_SELF_UPDATE && (autoDownloadIfFound || _autoUpdateEnabled.value)
                         if (shouldAutoDownload) {
                             Log.d(TAG, "Auto-downloading newer update: ${update.tagName}")
                             downloadAndInstall(context, update, silentAutoInstall = true)
-                        } else {
+                        } else if (BuildConfig.ALLOW_SELF_UPDATE) {
                             showUpdateNotification(context, update, isDownloaded = false)
                         }
                     } else if (isManual) {
@@ -153,6 +156,17 @@ object UpdateManager {
     }
 
     fun downloadAndInstall(context: Context, updateInfo: UpdateInfo, silentAutoInstall: Boolean = false) {
+        // Store builds (F-Droid / IzzyOnDroid) must open releases externally instead of self-installing APKs
+        if (!BuildConfig.ALLOW_SELF_UPDATE) {
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://github.com/$GITHUB_REPO/releases/latest")
+            ).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            context.startActivity(intent)
+            return
+        }
         if (_downloadProgress.value in 0..100) return
 
         // Verify install permission for Android 8.0+
